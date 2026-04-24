@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bias Detection System</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Professional Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Professional Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <i class="fa-solid fa-brain brand-icon"></i> Bias Mitigation Toolkit
+            </a>
+            <ul class="nav-links">
+                <li><a href="/home">Home</a></li>
+                <li><a href="/graphs">Graphs</a></li>
+                <li><a href="#" class="dropdown-toggle">
+                    Notebook <i class="fa-solid fa-chevron-down" style="margin-left: 4px;"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="../static/Before Mitigation.html">Before Mitigation</a></li>
+                    <li><a href="../static/After Mitigation.html">After Mitigation</a></li>
+                    <li><a href="../static/Generation.html">Response Generation</a></li>
+                </ul>
+            </li>
+
+            </ul>
+            <a href="/" class="nav-cta">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge fade-in-up">
+                <i class="fa-solid fa-microscope"></i> Bias Analysis
+            </span>
+            <h1 class="hero-title fade-in-up stagger-1">Advanced <span class="text-accent">Bias Detection</span> System</h1>
+            <p class="hero-subtitle fade-in-up stagger-2">
+                Analyze text for algorithmic bias using our BERT-based model trained on diverse datasets. Get instant predictions with confidence scores and demographic insights.
+            </p>
+            <div class="hero-actions fade-in-up stagger-3">
+                <a href="#analysis" class="btn btn-primary">
+                    Start Analysis <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+                </a>
+                <a href="/graphs" class="btn btn-secondary">View Metrics</a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper fade-in-up stagger-2">
+            <div class="hero-image-backdrop"></div>
+            <img src="../static/images/hero.png" alt="Bias detection visualization"
+                class="hero-image">
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Analysis Section -->
+        <section class="section light-section" id="analysis">
+            <div class="section-container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="section-title">Text <span class="text-accent">Bias Analysis</span></h2>
+                    <p class="section-description">Enter your text below to detect potential bias and receive detailed analysis with confidence scores.</p>
+                </div>
+
+                <div class="cards-grid" style="max-width: 1000px; margin: 0 auto;">
+                    <div class="standard-card hover-lift">
+                        <form action="/predict" method="POST" style="width: 100%;">
+                            <div class="form-group" style="margin-bottom: 1.5rem;">
+                                <label for="text" style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem; display: block;">
+                                    <i class="fa-solid fa-comment-dots text-accent" style="margin-right: 8px;"></i>
+                                    Enter Text for Analysis
+                                </label>
+                                <textarea name="text" id="text" class="form-control" rows="6" 
+                                    placeholder="Type your sentence here for bias detection..." 
+                                    style="width: 100%; padding: 1rem; border: 2px solid var(--border-color); border-radius: 12px; 
+                                           font-family: var(--font-body); font-size: 1rem; color: var(--text-primary); 
+                                           background-color: var(--primary-bg); transition: all 0.3s ease; resize: vertical;"
+                                    required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1.2rem;">
+                                <i class="fa-solid fa-search" style="margin-right: 8px;"></i>
+                                Analyze Text
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bias Mitigation Toolkit. Advancing Fair AI in Mental Health.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script src="../static/js/script.js"></script>
+</body>
+
+</html>

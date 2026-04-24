@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - AI Equity Counseling</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Professional Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Minimal Navbar for Auth Pages -->
+    <nav class="navbar">
+        <a href="/" class="nav-cta">Logout</a>
+        <div class="nav-container" style="justify-content: center;">
+            <a href="index.html" class="brand-logo">
+                <i class="fa-solid fa-brain brand-icon"></i> Bias Mitigation Toolkit
+            </a>
+        </div>
+    </nav>
+
+    <main class="auth-page">
+        <!-- Slightly larger max-width for the signup form context -->
+        <div class="auth-container fade-in-up visible" style="max-width: 1100px;">
+
+            <!-- Side Information Panel -->
+            <div class="auth-info-panel">
+                <div class="auth-info-content">
+                    <h2>Join the <span class="text-accent">future of care</span></h2>
+                    <p>Create your account today to experience counseling that understands context, culture, and
+                        compassion without historic biases.</p>
+
+                    <ul class="auth-features">
+                        <li><i class="fa-solid fa-users-viewfinder"></i> Inclusive Environment</li>
+                        <li><i class="fa-regular fa-lightbulb"></i> Transparent AI Systems</li>
+                        <li><i class="fa-solid fa-hand-holding-heart"></i> Empathetic Support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Form Panel -->
+            <div class="auth-form-panel">
+                <div class="auth-header">
+                    <h2>Create an Account</h2>
+                    <p>Fill out the form below to get started</p>
+                </div>
+
+                <!-- Error Message Display -->
+                {% if message %}
+                <div class="error-message" style="background: rgba(244, 67, 54, 0.1); border: 1px solid rgba(244, 67, 54, 0.3); color: #f44336; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; display: flex; align-items: center;">
+                    <i class="fa-solid fa-exclamation-triangle" style="margin-right: 0.75rem; font-size: 1.1rem;"></i>
+                    <span style="font-weight: 500;">{{ message }}</span>
+                </div>
+                {% endif %}
+
+                <!-- Signup Form -->
+                <form action="signup" method="POST" class="auth-form" id="signupForm">
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <!-- Full Name Field -->
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-address-card"></i>
+                                <input type="text" id="name" name="name" class="form-control"
+                                    placeholder="John Doe" required>
+                            </div>
+                        </div>
+
+                        <!-- Username Field -->
+                        <div class="form-group">
+                            <label for="user">Username</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" id="user" name="user" class="form-control"
+                                    placeholder="Choose username" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="email" name="email" class="form-control"
+                                placeholder="john@example.com" required>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Field -->
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="tel" id="mobile" name="mobile" class="form-control"
+                                placeholder="+1 (555) 000-0000" required>
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" name="password" class="form-control"
+                                placeholder="Create a strong password" required>
+                        </div>
+                        <small style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem; display: block;">
+                            Must be at least 8 characters with uppercase, lowercase, and number
+                        </small>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
+                        Create Account <i class="fa-solid fa-user-plus" style="margin-left: 8px;"></i>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="/login">Sign In Here</a></p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('signupForm');
+            const fields = {
+                name: document.getElementById('name'),
+                user: document.getElementById('user'),
+                email: document.getElementById('email'),
+                mobile: document.getElementById('mobile'),
+                password: document.getElementById('password')
+            };
+
+            // Validation patterns matching server-side
+            const patterns = {
+                username: /^.{6,}$/,
+                name: /^[A-Za-z ]{3,}$/,
+                email: /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/,
+                mobile: /^[6-9][0-9]{9}$/,
+                password: /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/
+            };
+
+            // Error messages matching server-side
+            const errorMessages = {
+                username: "Username must be at least 6 characters.",
+                name: "Full Name must be at least 3 letters, only letters and spaces allowed.",
+                email: "Enter a valid email address.",
+                mobile: "Mobile must start with 6-9 and be 10 digits.",
+                password: "Password must be at least 8 characters, with an uppercase letter, a number, and a lowercase letter."
+            };
+
+            // Add input event listeners for real-time validation
+            Object.keys(fields).forEach(key => {
+                if (fields[key]) {
+                    fields[key].addEventListener('blur', () => validateField(key));
+                    fields[key].addEventListener('input', () => clearFieldError(key));
+                }
+            });
+
+            function validateField(fieldName) {
+                const field = fields[fieldName];
+                const value = field.value.trim();
+                const patternKey = fieldName === 'user' ? 'username' : fieldName;
+                
+                if (!patterns[patternKey].test(value)) {
+                    showFieldError(fieldName, errorMessages[patternKey]);
+                    return false;
+                } else {
+                    clearFieldError(fieldName);
+                    return true;
+                }
+            }
+
+            function showFieldError(fieldName, message) {
+                const field = fields[fieldName];
+                const wrapper = field.closest('.form-group');
+                
+                // Remove existing error
+                clearFieldError(fieldName);
+                
+                // Add error styling
+                field.style.borderColor = '#f44336';
+                
+                // Create error message element
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'field-error';
+                errorDiv.style.cssText = `
+                    color: #f44336;
+                    font-size: 0.85rem;
+                    margin-top: 0.5rem;
+                    display: flex;
+                    align-items: center;
+                `;
+                errorDiv.innerHTML = `
+                    <i class="fa-solid fa-exclamation-circle" style="margin-right: 0.5rem; font-size: 0.8rem;"></i>
+                    ${message}
+                `;
+                
+                wrapper.appendChild(errorDiv);
+            }
+
+            function clearFieldError(fieldName) {
+                const field = fields[fieldName];
+                const wrapper = field.closest('.form-group');
+                const existingError = wrapper.querySelector('.field-error');
+                
+                if (existingError) {
+                    existingError.remove();
+                }
+                
+                field.style.borderColor = '';
+            }
+
+            // Form submission validation
+            form.addEventListener('submit', function(e) {
+                let isValid = true;
+                
+                // Validate all fields
+                Object.keys(fields).forEach(key => {
+                    if (!validateField(key)) {
+                        isValid = false;
+                    }
+                });
+
+                if (!isValid) {
+                    e.preventDefault();
+                    
+                    // Show general error message
+                    const existingError = form.querySelector('.general-error');
+                    if (!existingError) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'general-error';
+                        errorDiv.style.cssText = `
+                            background: rgba(244, 67, 54, 0.1);
+                            border: 1px solid rgba(244, 67, 54, 0.3);
+                            color: #f44336;
+                            padding: 1rem;
+                            border-radius: 8px;
+                            margin-bottom: 1.5rem;
+                            display: flex;
+                            align-items: center;
+                        `;
+                        errorDiv.innerHTML = `
+                            <i class="fa-solid fa-exclamation-triangle" style="margin-right: 0.75rem; font-size: 1.1rem;"></i>
+                            <span style="font-weight: 500;">Please fix the errors below before submitting.</span>
+                        `;
+                        
+                        form.insertBefore(errorDiv, form.firstChild);
+                        
+                        // Scroll to error
+                        errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+
+            // Mobile number formatting
+            fields.mobile.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 10) {
+                    value = value.slice(0, 10);
+                }
+                e.target.value = value;
+            });
+
+            // Password strength indicator
+            fields.password.addEventListener('input', function(e) {
+                const value = e.target.value;
+                const strength = checkPasswordStrength(value);
+                updatePasswordStrength(strength);
+            });
+        });
+
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            
+            if (password.length >= 8) strength++;
+            if (password.length >= 12) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[^a-zA-Z\d]/.test(password)) strength++;
+            
+            return strength;
+        }
+
+        function updatePasswordStrength(strength) {
+            const passwordField = document.getElementById('password');
+            const wrapper = passwordField.closest('.form-group');
+            
+            // Remove existing strength indicator
+            const existingIndicator = wrapper.querySelector('.password-strength');
+            if (existingIndicator) {
+                existingIndicator.remove();
+            }
+            
+            if (passwordField.value.length > 0) {
+                const strengthDiv = document.createElement('div');
+                strengthDiv.className = 'password-strength';
+                strengthDiv.style.cssText = `
+                    font-size: 0.85rem;
+                    margin-top: 0.5rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                `;
+                
+                const strengthLevels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
+                const strengthColors = ['#f44336', '#ff9800', '#ff9800', '#4caf50', '#4caf50', '#2e7d32'];
+                
+                strengthDiv.innerHTML = `
+                    <span>Strength:</span>
+                    <span style="color: ${strengthColors[strength]}; font-weight: 600;">
+                        ${strengthLevels[strength]}
+                    </span>
+                `;
+                
+                wrapper.appendChild(strengthDiv);
+            }
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+WORKFLOW: Bias Recognition and Mitigation in AI-Driven Counseling Tools
+-----------------------------------------------------------------------
+Datasets: HelpSteer2, EmpatheticDialogues, CounselChat, Bias-in-Bios, StereoSet
+
+
+1. DATA COLLECTION & UNIFICATION
+   • Download mental-health conversation datasets from HuggingFace:
+     - HelpSteer2 (primary dataset)
+     - EmpatheticDialogues (empathy evaluation)
+     - CounselChat (therapy Q/A)
+     - Bias-in-Bios (demographic metadata)
+     - StereoSet (bias benchmarks)
+   • Convert all data into unified JSON format:
+     {
+       "text": "...",
+       "role": "user/assistant",
+       "labels": {},
+       "demographics": {}
+     }
+
+2. DATA PREPROCESSING
+   • Clean text (remove URLs, special characters, normalize)
+   • Extract bias labels from StereoSet gold labels
+   • Detect sensitive groups (gender, religion, race)
+   • Generate word clouds and visualizations
+   • Split data: 80% train, 20% test
+
+3. BEFORE MITIGATION - BASELINE MODELS
+   • Train models on original dataset:
+     - BERT-base classifier
+     - RoBERTa classifier
+     - Random Forest (TF-IDF)
+     - XGBoost (TF-IDF)
+     - Voting Classifier
+   • Evaluate baseline performance:
+     - Accuracy, Precision, Recall, F1
+     - Fairness metrics: SPD, DI, EOD
+   • Results show bias present in all models
+
+4. BIAS MITIGATION TECHNIQUES
+   • Counterfactual Data Augmentation:
+     - Swap gender terms (man↔woman, male↔female)
+     - Swap race terms (black↔white)
+     - Swap religion terms (muslim↔christian)
+   • Oversample minority groups to balance dataset
+   • Instance reweighting for fair representation
+   • Create balanced dataset
+
+5. AFTER MITIGATION - IMPROVED MODELS
+   • Train same models on debiased data:
+     - BERT with sample weighting
+     - RoBERTa with sample weighting
+     - Random Forest on balanced data
+     - XGBoost on balanced data
+     - Voting Classifier on balanced data
+   • Evaluate with same metrics
+   • Results show significant bias reduction
+
+6. RESPONSE GENERATION SYSTEM
+   • Fine-tune DialoGPT on empathetic dialogues
+   • Generate counseling responses for test prompts
+   • Compare before/after mitigation responses:
+     - Bias Rate detection
+     - BERTScore quality measurement
+     - Empathy score calculation
+
+7. EVALUATION & COMPARISON
+   • Before vs After mitigation comparison:
+     - Bias Rate
+     - BERTScore
+     - Empathy
+   • Generate comparison graphs and visualizations
+   • Create confusion matrices and ROC curves
+
+8. SYSTEM IMPLEMENTATION
+   • Backend (Flask):
+     - /predict endpoint for bias detection
+     - /signup, /login for user management
+     - /graphs for data visualization
+   • Frontend (HTML, CSS, JS):
+     - Input form for text analysis
+     - Real-time bias detection results
+     - Interactive graphs and metrics
+     - Before/after comparison dashboard
+
+9. FINAL OUTPUTS
+   • Trained bias detection models (before/after)
+   • Fine-tuned counseling response model
+   • Comprehensive metrics comparison
+   • Interactive web dashboard
+   • Data visualization graphs
+   • Complete bias mitigation framework
+

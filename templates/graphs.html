@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualization - Bias Mitigation Toolkit</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Professional Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        /* Additional styles for graphs page */
+        .phase-section {
+            margin-bottom: 4rem;
+        }
+        
+        .phase-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .phase-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .phase-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .graphs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .graph-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .graph-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .graph-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--secondary-bg), var(--primary-bg));
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .graph-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .graph-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+        
+        .graph-content {
+            padding: 1rem;
+            background: var(--primary-bg);
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .graph-image {
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .graph-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .zoom-icon {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+        
+        .zoom-icon:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .phase-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .phase-btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .phase-btn.active {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .phase-btn:not(.active) {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        
+        .phase-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Modal for zoom functionality */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 1200px;
+            text-align: center;
+        }
+        
+        .modal-image {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 8px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            margin: 4rem 0;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Professional Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <i class="fa-solid fa-brain brand-icon"></i> Bias Mitigation Toolkit
+            </a>
+            <ul class="nav-links">
+                <li><a href="/home">Home</a></li>
+                <li><a href="/graphs" class="active">Graphs</a></li>
+                <li><a href="#" class="dropdown-toggle">
+                    Notebook <i class="fa-solid fa-chevron-down" style="margin-left: 4px;"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="../static/Before Mitigation.html">Before Mitigation</a></li>
+                    <li><a href="../static/After Mitigation.html">After Mitigation</a></li>
+                    <li><a href="../static/Generation.html">Response Generation</a></li>
+                </ul>
+            </li>
+            </ul>
+            <a href="/" class="nav-cta">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="section light-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <h1 class="section-title">Data <span class="text-accent">Visualization</span></h1>
+                    <p class="section-description">Comprehensive analysis of bias detection metrics before and after mitigation strategies</p>
+                </div>
+
+                <!-- Phase Navigation -->
+                <div class="phase-navigation">
+                    <a href="#before-mitigation" class="phase-btn active" id="before-btn">
+                        <i class="fa-solid fa-chart-line" style="margin-right: 8px;"></i>
+                        Before Bias-Mitigation
+                    </a>
+                    <a href="#after-mitigation" class="phase-btn" id="after-btn">
+                        <i class="fa-solid fa-chart-area" style="margin-right: 8px;"></i>
+                        After Bias-Mitigation
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Before Bias-Mitigation Section -->
+        <section class="section light-section" id="before-mitigation">
+            <div class="section-container">
+                <div class="phase-header">
+                    <h2 class="phase-title">Before Bias-Mitigation</h2>
+                    <p class="phase-subtitle">Initial analysis showing bias patterns in the unmitigated model across various metrics</p>
+                </div>
+
+                <div class="graphs-grid">
+                    <!-- Word Cloud -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Word Cloud of Clean Text</h3>
+                            <p class="graph-description">Frequency distribution of words in the processed dataset before bias mitigation</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download.png" alt="Word Cloud" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confusion Matrix -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Confusion Matrix</h3>
+                            <p class="graph-description">Model performance showing true positives, false positives, true negatives, and false negatives</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (1).png" alt="Confusion Matrix" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accuracy -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Accuracy of All Models</h3>
+                            <p class="graph-description">Comparative accuracy scores across different ML models before bias mitigation</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (2).png" alt="Accuracy" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Precision -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Precision of All Models</h3>
+                            <p class="graph-description">Precision metrics showing positive predictive values across different models</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (3).png" alt="Precision" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recall -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Recall of All Models</h3>
+                            <p class="graph-description">Recall metrics showing sensitivity and true positive rates across models</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (4).png" alt="Recall" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- F1 Score -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">F1 Score of All Models</h3>
+                            <p class="graph-description">Harmonic mean of precision and recall for balanced model performance evaluation</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (5).png" alt="F1 Score" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Balanced Accuracy -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Balanced Accuracy of All Models</h3>
+                            <p class="graph-description">Balanced accuracy accounting for class imbalance across different models</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (6).png" alt="Balanced Accuracy" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROC Curve -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">ROC of All Models</h3>
+                            <p class="graph-description">Receiver Operating Characteristic curves showing trade-off between sensitivity and specificity</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (7).png" alt="ROC Curve" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SPD -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">SPD of All Models</h3>
+                            <p class="graph-description">Statistical Parity Difference measuring demographic parity in model predictions</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (8).png" alt="SPD" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DI -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">DI of All Models</h3>
+                            <p class="graph-description">Disparate Impact ratio measuring fairness across protected demographic groups</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (9).png" alt="DI" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EOD -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">EOD of All Models</h3>
+                            <p class="graph-description">Equal Opportunity Difference measuring fairness in true positive rates across groups</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (10).png" alt="EOD" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- After Bias-Mitigation Section -->
+        <section class="section warm-section" id="after-mitigation">
+            <div class="section-container">
+                <div class="phase-header">
+                    <h2 class="phase-title">After Bias-Mitigation</h2>
+                    <p class="phase-subtitle">Improved analysis showing reduced bias patterns after implementing mitigation strategies</p>
+                </div>
+
+                <div class="graphs-grid">
+                    <!-- Word Cloud -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Word Cloud of Clean Text</h3>
+                            <p class="graph-description">Frequency distribution of words in the processed dataset after bias mitigation</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (11).png" alt="Word Cloud" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confusion Matrix -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Confusion Matrix</h3>
+                            <p class="graph-description">Improved model performance showing enhanced classification after bias mitigation</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (12).png" alt="Confusion Matrix" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accuracy -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Accuracy of All Models</h3>
+                            <p class="graph-description">Enhanced accuracy scores across different ML models after bias mitigation</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (13).png" alt="Accuracy" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Precision -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Precision of All Models</h3>
+                            <p class="graph-description">Improved precision metrics showing better positive predictive values</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (14).png" alt="Precision" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recall -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Recall of All Models</h3>
+                            <p class="graph-description">Enhanced recall metrics showing improved sensitivity across models</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (15).png" alt="Recall" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- F1 Score -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">F1 Score of All Models</h3>
+                            <p class="graph-description">Improved harmonic mean of precision and recall for better balanced performance</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (16).png" alt="F1 Score" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Balanced Accuracy -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">Balanced Accuracy of All Models</h3>
+                            <p class="graph-description">Enhanced balanced accuracy with improved class imbalance handling</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (17).png" alt="Balanced Accuracy" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROC Curve -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">ROC of All Models</h3>
+                            <p class="graph-description">Improved ROC curves showing better classification performance</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (18).png" alt="ROC Curve" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SPD -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">SPD of All Models</h3>
+                            <p class="graph-description">Reduced Statistical Parity Difference indicating improved demographic parity</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (19).png" alt="SPD" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DI -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">DI of All Models</h3>
+                            <p class="graph-description">Improved Disparate Impact ratio showing better fairness across demographic groups</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (20).png" alt="DI" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EOD -->
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3 class="graph-title">EOD of All Models</h3>
+                            <p class="graph-description">Reduced Equal Opportunity Difference showing improved fairness in true positive rates</p>
+                        </div>
+                        <div class="graph-content">
+                            <img src="../static/graphs/download (21).png" alt="EOD" class="graph-image" onclick="openModal(this)">
+                            <div class="zoom-icon" onclick="openModal(this.previousElementSibling)">
+                                <i class="fa-solid fa-search-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Zoom Functionality -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img id="modalImage" class="modal-image" src="" alt="Zoomed Graph">
+        </div>
+    </div>
+
+    <!-- Professional Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bias Mitigation Toolkit. Advancing Fair AI in Mental Health.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script src="../static/js/script.js"></script>
+    <script>
+        // Modal functionality for zoom
+        function openModal(image) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'block';
+            modalImg.src = image.src;
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Phase navigation functionality
+        document.getElementById('before-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('before-mitigation').scrollIntoView({ behavior: 'smooth' });
+            updateActiveButton('before-btn');
+        });
+
+        document.getElementById('after-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('after-mitigation').scrollIntoView({ behavior: 'smooth' });
+            updateActiveButton('after-btn');
+        });
+
+        function updateActiveButton(activeId) {
+            document.querySelectorAll('.phase-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(activeId).classList.add('active');
+        }
+
+        // Update active button based on scroll position
+        window.addEventListener('scroll', function() {
+            const beforeSection = document.getElementById('before-mitigation');
+            const afterSection = document.getElementById('after-mitigation');
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+
+            if (scrollPosition < afterSection.offsetTop) {
+                updateActiveButton('before-btn');
+            } else {
+                updateActiveButton('after-btn');
+            }
+        });
+
+        // Add smooth scroll behavior for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

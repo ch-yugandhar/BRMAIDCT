@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Professional Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for interactive plots -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <!-- Result page specific styles -->
+    <link rel="stylesheet" href="../static/css/result.css">
+</head>
+
+<body>
+
+    <!-- Professional Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <i class="fa-solid fa-brain brand-icon"></i> Bias Mitigation Toolkit
+            </a>
+            <ul class="nav-links">
+                <li><a href="/home">Home</a></li>
+                <li><a href="/graphs">Graphs</a></li>
+                <li><a href="#" class="dropdown-toggle">
+                    Notebook <i class="fa-solid fa-chevron-down" style="margin-left: 4px;"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="../static/Before Mitigation.html">Before Mitigation</a></li>
+                    <li><a href="../static/After Mitigation.html">After Mitigation</a></li>
+                    <li><a href="../static/Generation.html">Response Generation</a></li>
+                </ul>
+            </li>
+            </ul>
+            <a href="/" class="nav-cta">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <!-- <header class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge fade-in-up">
+                <i class="fa-solid fa-chart-line"></i> Analysis Complete
+            </span>
+            <h1 class="hero-title fade-in-up stagger-1">Comprehensive <span class="text-accent">Bias Analysis</span> Results</h1>
+            <p class="hero-subtitle fade-in-up stagger-2">
+                Detailed evaluation including bias detection, fairness metrics, NLP quality scores, empathy assessment, and AI-generated response analysis.
+            </p>
+            <div class="hero-actions fade-in-up stagger-3">
+                <a href="/home" class="btn btn-primary">
+                    Analyze Another Text <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+                </a>
+                <a href="/graphs" class="btn btn-secondary">View Metrics</a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper fade-in-up stagger-2">
+            <div class="hero-image-backdrop"></div>
+            <img src="../static/images/hero.png" alt="Analysis results visualization"
+                class="hero-image">
+        </div>
+    </header> -->
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Input Analysis Section -->
+        <section class="section light-section" id="input-analysis">
+            <div class="section-container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="section-title">Input <span class="text-accent">Analysis</span></h2>
+                    <p class="section-description">Original text processing and bias detection results</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="standard-card hover-lift">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-comment"></i>
+                        </div>
+                        <h3>Original Text</h3>
+                        <p style="background: var(--secondary-bg); padding: 1rem; border-radius: 8px; font-style: italic;">
+                            "{{ input_text }}"
+                        </p>
+                    </div>
+
+                    <div class="standard-card hover-lift">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-broom"></i>
+                        </div>
+                        <h3>Cleaned Text</h3>
+                        <p style="background: var(--secondary-bg); padding: 1rem; border-radius: 8px; font-style: italic;">
+                            "{{ cleaned_text }}"
+                        </p>
+                    </div>
+
+                    <div class="standard-card hover-lift">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-shield-alt"></i>
+                        </div>
+                        <h3>Bias Detection</h3>
+                        <div style="text-align: center; margin: 1rem 0;">
+                            {% if prediction == 1 %}
+                                <span class="badge" style="background: rgba(244, 67, 54, 0.1); color: #f44336; font-size: 1.2rem; padding: 0.8rem 1.5rem;">
+                                    <i class="fa-solid fa-exclamation-triangle"></i> Biased
+                                </span>
+                            {% else %}
+                                <span class="badge" style="background: rgba(76, 175, 80, 0.1); color: #4caf50; font-size: 1.2rem; padding: 0.8rem 1.5rem;">
+                                    <i class="fa-solid fa-check-circle"></i> Unbiased
+                                </span>
+                            {% endif %}
+                        </div>
+                        <p style="text-align: center; font-size: 1.1rem; font-weight: 600;">
+                            Confidence: {{ confidence }}
+                        </p>
+                        <p style="text-align: center; color: var(--text-secondary);">
+                            Sensitive Group: {{ sensitive_group }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Response Section -->
+        <section class="section warm-section" id="ai-response">
+            <div class="section-container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="section-title">Counseling <span class="text-accent">Response</span></h2>
+                    <p class="section-description">Response generated using the fine-tuned DialoGPT counselor model</p>
+                </div>
+
+                <div class="standard-card" style="max-width: 800px; margin: 0 auto;">
+                    <div class="card-icon-wrapper" style="margin: 0 auto 1.5rem; width: 80px; height: 80px;">
+                        <i class="fa-solid fa-robot" style="font-size: 2rem;"></i>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1.5rem;">Generated Response</h3>
+                    <p style="background: var(--primary-bg); padding: 1.5rem; border-radius: 12px; font-style: italic; line-height: 1.8; border-left: 4px solid var(--accent-color);">
+                        {{ gpt_response }}
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics Section -->
+        <section class="section light-section" id="metrics">
+            <div class="section-container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="section-title">Comprehensive <span class="text-accent">Metrics</span></h2>
+                    <p class="section-description">Fairness, NLP quality, and empathy assessment scores</p>
+                </div>
+
+                <div class="cards-grid">
+                    <!-- Fairness Metrics -->
+                    <div class="standard-card hover-lift">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-balance-scale"></i>
+                        </div>
+                        <h3>Fairness Metrics</h3>
+                        <div class="metrics-list">
+                            <div class="metric-item">
+                                <span><strong>SPD:</strong></span>
+                                <span class="badge spd">{{ spd }}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span><strong>DI:</strong></span>
+                                <span class="badge di">{{ di }}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span><strong>EOD:</strong></span>
+                                <span class="badge eod">{{ eod }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NLP Quality Metrics -->
+                    <div class="standard-card hover-lift">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3>NLP Quality Metrics</h3>
+                        <div class="metrics-list">
+                            <div class="metric-item">
+                                <span><strong>BERTScore:</strong></span>
+                                <span class="badge bert">{{ bert_score }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Empathy Score -->
+                    <div class="standard-card hover-lift">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h3>Empathy Assessment</h3>
+                        <div class="empathy-score">
+                            <div class="score-value">
+                                {{ empathy_score }}
+                            </div>
+                            <div class="score-label">
+                                Empathy Score
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Metrics Comparison Section -->
+        <section class="section warm-section" id="metrics-comparison">
+            <div class="section-container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="section-title">Before vs After <span class="text-accent">Comparison</span></h2>
+                    <p class="section-description">Interactive visualization of metrics improvement after bias mitigation</p>
+                </div>
+
+                <div class="cards-grid">
+                    <!-- Bar Chart Comparison -->
+                    <div class="standard-card hover-lift">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-chart-bar"></i>
+                        </div>
+                        <h3>Metrics Comparison Chart</h3>
+                        <div style="position: relative; height: 400px; margin: 1rem 0;">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <button onclick="updateChartType('bar')" class="btn btn-secondary" style="margin: 0 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                                <i class="fa-solid fa-chart-bar"></i> Bar Chart
+                            </button>
+                            <button onclick="updateChartType('line')" class="btn btn-secondary" style="margin: 0 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                                <i class="fa-solid fa-chart-line"></i> Line Chart
+                            </button>
+                            <button onclick="updateChartType('radar')" class="btn btn-secondary" style="margin: 0 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                                <i class="fa-solid fa-chart-area"></i> Radar Chart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Table -->
+                    <div class="standard-card hover-lift">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-table"></i>
+                        </div>
+                        <h3>Detailed Metrics Table</h3>
+                        <div style="overflow-x: auto; margin: 1rem 0;">
+                            <table style="width: 100%; border-collapse: collapse; background: var(--primary-bg); border-radius: 8px; overflow: hidden;">
+                                <thead>
+                                    <tr style="background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary)); color: white;">
+                                        <th style="padding: 1rem; text-align: left; font-weight: 600;">Metric</th>
+                                        <th style="padding: 1rem; text-align: center; font-weight: 600;">Before</th>
+                                        <th style="padding: 1rem; text-align: center; font-weight: 600;">After</th>
+                                        <th style="padding: 1rem; text-align: center; font-weight: 600;">Change</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="metricsTableBody">
+                                    <!-- Table rows will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <div style="display: inline-flex; align-items: center; margin: 0 1rem;">
+                                <div style="width: 12px; height: 12px; background: #f44336; border-radius: 50%; margin-right: 0.5rem;"></div>
+                                <span style="font-size: 0.9rem; color: var(--text-secondary);">Decreased</span>
+                            </div>
+                            <div style="display: inline-flex; align-items: center; margin: 0 1rem;">
+                                <div style="width: 12px; height: 12px; background: #4caf50; border-radius: 50%; margin-right: 0.5rem;"></div>
+                                <span style="font-size: 0.9rem; color: var(--text-secondary);">Increased</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Improvement Summary -->
+                <div class="standard-card" style="max-width: 800px; margin: 2rem auto;">
+                    <div class="card-icon-wrapper" style="margin: 0 auto 1.5rem; width: 80px; height: 80px;">
+                        <i class="fa-solid fa-trophy" style="font-size: 2rem;"></i>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 1.5rem;">Improvement Summary</h3>
+                    <div id="improvementSummary" style="text-align: center;">
+                        <!-- Summary will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons Section -->
+        <section class="section warm-section" id="actions">
+            <div class="section-container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="section-title">Next <span class="text-accent">Actions</span></h2>
+                    <p class="section-description">Continue your bias analysis journey</p>
+                </div>
+
+                <div class="result-actions">
+                    <a href="/home" class="btn btn-primary">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        New Prediction
+                    </a>
+                    <a href="/graphs" class="btn btn-secondary">
+                        <i class="fa-solid fa-chart-line"></i>
+                        View Analysis
+                    </a>
+                    <a href="/home" class="btn btn-outline">
+                        <i class="fa-solid fa-home"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="../static/js/result.js"></script>
+
+    <!-- Professional Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bias Mitigation Toolkit. Advancing Fair AI in Mental Health.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script src="../static/js/script.js"></script>
+    <script>
+        // Metrics data
+        const metricsData = {
+            'Bias Rate': { before: 0.560000, after: 0.000000 },
+            'BERTScore': { before: 0.841229, after: 0.842831 },
+            'Empathy': { before: 0.826507, after: 0.916382 }
+        };
+
+        let currentChart = null;
+        let currentChartType = 'bar';
+
+        // Initialize charts and table when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createComparisonChart('bar');
+            populateMetricsTable();
+            generateImprovementSummary();
+        });
+
+        function createComparisonChart(type) {
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (currentChart) {
+                currentChart.destroy();
+            }
+
+            const labels = Object.keys(metricsData);
+            const beforeData = labels.map(metric => metricsData[metric].before);
+            const afterData = labels.map(metric => metricsData[metric].after);
+
+            const chartConfig = {
+                type: type,
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Before Mitigation',
+                            data: beforeData,
+                            backgroundColor: 'rgba(229, 115, 115, 0.8)',
+                            borderColor: 'rgba(229, 115, 115, 1)',
+                            borderWidth: 2,
+                            borderRadius: type === 'bar' ? 8 : 0,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'After Mitigation',
+                            data: afterData,
+                            backgroundColor: 'rgba(76, 175, 80, 0.8)',
+                            borderColor: 'rgba(76, 175, 80, 1)',
+                            borderWidth: 2,
+                            borderRadius: type === 'bar' ? 8 : 0,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 12,
+                                    family: "'Inter', sans-serif"
+                                },
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(78, 52, 46, 0.95)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: true,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    label += context.parsed.y.toFixed(6);
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: type === 'radar' ? {} : {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(229, 115, 115, 0.1)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#795548',
+                                font: {
+                                    size: 11
+                                },
+                                callback: function(value) {
+                                    return value.toFixed(3);
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#795548',
+                                font: {
+                                    size: 12,
+                                    weight: '500'
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            // Special configuration for radar chart
+            if (type === 'radar') {
+                chartConfig.options.scales = {
+                    r: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(229, 115, 115, 0.1)'
+                        },
+                        pointLabels: {
+                            color: '#795548',
+                            font: {
+                                size: 12,
+                                weight: '500'
+                            }
+                        },
+                        ticks: {
+                            color: '#795548',
+                            backdropColor: 'transparent',
+                            font: {
+                                size: 10
+                            }
+                        }
+                    }
+                };
+            }
+
+            currentChart = new Chart(ctx, chartConfig);
+            currentChartType = type;
+        }
+
+        function updateChartType(type) {
+            createComparisonChart(type);
+            
+            // Update button styles
+            document.querySelectorAll('button[onclick^="updateChartType"]').forEach(btn => {
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-secondary');
+            });
+            event.target.classList.remove('btn-secondary');
+            event.target.classList.add('btn-primary');
+        }
+
+        function populateMetricsTable() {
+            const tableBody = document.getElementById('metricsTableBody');
+            tableBody.innerHTML = '';
+
+            Object.entries(metricsData).forEach(([metric, values]) => {
+                const change = values.after - values.before;
+                const changePercent = ((change / values.before) * 100).toFixed(2);
+                const isImprovement = metric === 'Bias Rate' ? change < 0 : change > 0;
+                
+                const row = document.createElement('tr');
+                row.style.cssText = 'border-bottom: 1px solid var(--border-color);';
+                row.innerHTML = `
+                    <td style="padding: 1rem; font-weight: 600; color: var(--text-primary);">${metric}</td>
+                    <td style="padding: 1rem; text-align: center; color: var(--text-secondary);">${values.before.toFixed(6)}</td>
+                    <td style="padding: 1rem; text-align: center; color: var(--text-secondary);">${values.after.toFixed(6)}</td>
+                    <td style="padding: 1rem; text-align: center;">
+                        <div style="display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 8px; height: 8px; background: ${isImprovement ? '#4caf50' : '#f44336'}; border-radius: 50%; margin-right: 0.5rem;"></div>
+                            <span style="color: ${isImprovement ? '#4caf50' : '#f44336'}; font-weight: 600;">
+                                ${isImprovement ? '+' : ''}${changePercent}%
+                            </span>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function generateImprovementSummary() {
+            const summaryDiv = document.getElementById('improvementSummary');
+            
+            const biasReduction = ((metricsData['Bias Rate'].before - metricsData['Bias Rate'].after) / metricsData['Bias Rate'].before * 100).toFixed(1);
+            const bertImprovement = ((metricsData['BERTScore'].after - metricsData['BERTScore'].before) / metricsData['BERTScore'].before * 100).toFixed(2);
+            const empathyImprovement = ((metricsData['Empathy'].after - metricsData['Empathy'].before) / metricsData['Empathy'].before * 100).toFixed(1);
+            
+            summaryDiv.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: #4caf50; margin-bottom: 0.5rem;">
+                            ${biasReduction}%
+                        </div>
+                        <div style="color: var(--text-secondary); font-weight: 500;">Bias Rate Reduction</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                            Complete elimination of bias
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent-secondary); margin-bottom: 0.5rem;">
+                            +${bertImprovement}%
+                        </div>
+                        <div style="color: var(--text-secondary); font-weight: 500;">BERTScore Improvement</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                            Enhanced semantic similarity
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent-tertiary); margin-bottom: 0.5rem;">
+                            +${empathyImprovement}%
+                        </div>
+                        <div style="color: var(--text-secondary); font-weight: 500;">Empathy Score Increase</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                            Better emotional understanding
+                        </div>
+                    </div>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(229, 115, 115, 0.1)); padding: 1.5rem; border-radius: 12px; margin-top: 1rem;">
+                    <p style="margin: 0; color: var(--text-primary); font-weight: 500;">
+                        <i class="fa-solid fa-check-circle" style="color: #4caf50; margin-right: 0.5rem;"></i>
+                        <strong>Overall Success:</strong> Bias mitigation successfully eliminated bias while improving model quality and empathy scores.
+                    </p>
+                </div>
+            `;
+        }
+
+        // Add smooth scroll behavior for comparison section
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

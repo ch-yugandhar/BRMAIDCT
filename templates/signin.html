@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - AI Equity Counseling</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Professional Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Minimal Navbar for Auth Pages -->
+    <nav class="navbar">
+        <div class="nav-container" style="justify-content: center;">
+            <a href="index.html" class="brand-logo">
+                <i class="fa-solid fa-brain brand-icon"></i> Bias Mitigation Toolkit
+            </a>
+        </div>
+    </nav>
+
+    <main class="auth-page">
+        <div class="auth-container fade-in-up visible">
+
+            <!-- Side Information Panel -->
+            <div class="auth-info-panel">
+                <div class="auth-info-content">
+                    <h2>Welcome back to <span class="text-accent">fair counseling</span></h2>
+                    <p>Log in to access your personalized mental health dashboard, secured by our bias-mitigating AI
+                        systems.</p>
+
+                    <ul class="auth-features">
+                        <li><i class="fa-solid fa-shield-halved"></i> Unbiased AI Guidance</li>
+                        <li><i class="fa-solid fa-user-doctor"></i> Human-Reviewed Care</li>
+                        <li><i class="fa-solid fa-lock"></i> 100% Confidential</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Form Panel -->
+            <div class="auth-form-panel">
+                <div class="auth-header">
+                    <h2>Sign In</h2>
+                    <p>Enter your credentials to continue</p>
+                </div>
+
+                <!-- Login Form -->
+                <form action="/signin" method="POST" class="auth-form">
+
+                    <!-- Username Field -->
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="user" name="user" class="form-control"
+                                placeholder="Enter your username" required>
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" name="password" class="form-control"
+                                placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary">
+                        Sign In <i class="fa-solid fa-arrow-right-to-bracket" style="margin-left: 8px;"></i>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="/logon">Create an Account</a></p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+</html>
